@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MATH461 Interactive Machine Learning Research Studio">
+  <meta name="theme-color" content="#080d1b">
+  <title>MATH461 | Interactive ML Research Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">M<span>·</span>L</span>
+        <span><b>RESEARCH</b><small>STUDIO / 461</small></span>
+      </a>
+
+      <div class="profile-mini">
+        <div class="avatar">KS</div>
+        <div><strong>Kaifa Shareef</strong><small>BS Mathematics · Semester VII</small></div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <a href="#overview" class="nav-link active"><span>◈</span> Overview</a>
+        <a href="#curriculum" class="nav-link"><span>▦</span> Curriculum</a>
+        <a href="#foundations" class="nav-link"><span>∑</span> Mathematics</a>
+        <a href="#data-lab" class="nav-link"><span>▤</span> Data Laboratory</a>
+        <a href="#visualizations" class="nav-link"><span>◉</span> Visualization Lab</a>
+        <a href="#simulations" class="nav-link"><span>⌁</span> Simulation Lab</a>
+        <a href="#animations" class="nav-link"><span>▷</span> Algorithm Animations</a>
+        <a href="#what-if" class="nav-link"><span>⚙</span> What-if Playground</a>
+        <a href="#comparison" class="nav-link"><span>⇄</span> Model Comparison</a>
+      </nav>
+
+      <div class="nav-label">RESEARCH & APPLICATIONS</div>
+      <nav>
+        <a href="#artifacts" class="nav-link"><span>⬡</span> Digital Artifacts</a>
+        <a href="#datasets" class="nav-link"><span>▧</span> Dataset Repository</a>
+        <a href="#python-lab" class="nav-link"><span>⌘</span> Python Lab</a>
+        <a href="#assessment" class="nav-link"><span>✓</span> Assessment Centre</a>
+        <a href="#project" class="nav-link"><span>◫</span> Semester Project</a>
+        <a href="#references" class="nav-link"><span>↗</span> References</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="course-chip"><span class="pulse"></span> MATH 461 · FALL 2026</div>
+        <button id="themeToggle" class="theme-toggle">☼ <span>Switch theme</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">CASPAM <span>/</span> MATH 461 <span>/</span> <b id="currentSection">Overview</b></div>
+        <div class="top-actions">
+          <span class="status-pill"><i></i> Interactive environment</span>
+          <span class="top-avatar">KS</span>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="overview" class="page-section">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> MACHINE LEARNING · RESEARCH ENVIRONMENT</div>
+              <h1>From mathematical knowledge<br>to <em>intelligent discovery.</em></h1>
+              <p>An interactive research studio for exploring algorithms, mathematical models, computational experiments and real-world machine learning applications.</p>
+              <div class="hero-actions">
+                <a href="#visualizations" class="btn btn-primary">Explore laboratories <span>↗</span></a>
+                <a href="#curriculum" class="btn btn-ghost">Explore curriculum</a>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit orbit-three"></div>
+              <div class="core-node">ML</div>
+              <div class="float-node node-a">∑</div>
+              <div class="float-node node-b">ƒ(x)</div>
+              <div class="float-node node-c">AI</div>
+              <div class="float-node node-d">∇</div>
+            </div>
+          </div>
+
+          <div class="welcome-row">
+            <div><div class="section-kicker">RESEARCH OVERVIEW</div><h2>Learning intelligence through experimentation</h2></div>
+            <span class="date-label">FALL 2026 / SEMESTER VII</span>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card"><span>COURSE TOPICS</span><strong id="topicCount">19</strong><small>Complete revised syllabus</small></article>
+            <article class="stat-card"><span>INTERACTIVE 2D</span><strong>10</strong><small>Dynamic visual experiments</small></article>
+            <article class="stat-card"><span>3D LABS</span><strong>05</strong><small>Rotatable feature spaces</small></article>
+            <article class="stat-card"><span>ASSESSMENT</span><strong>30</strong><small>Knowledge-check questions</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel panel-large">
+              <div class="panel-heading"><div><span class="section-kicker">LEARNING MAP</span><h3>Course architecture</h3></div><span class="panel-tag">19 topics</span></div>
+              <div class="chart-wrap"><canvas id="courseChart"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><span class="section-kicker">STUDENT PROFILE</span><h3>Academic identity</h3></div></div>
+              <div class="identity-list">
+                <div><small>STUDENT</small><b>Kaifa Shareef</b></div>
+                <div><small>ROLL NUMBER</small><b>BSM_23_26</b></div>
+                <div><small>COURSE</small><b>Machine Learning · MATH461</b></div>
+                <div><small>INSTRUCTOR</small><b>Prof. Dr. Imran Javaid</b></div>
+                <div><small>DEPARTMENT</small><b>CASPAM</b></div>
+                <div><small>UNIVERSITY</small><b>Bahauddin Zakariya University</b></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><span class="section-kicker">RESEARCH PATHWAYS</span><h2>Explore the studio</h2></div></div>
+          <div class="feature-grid">
+            <a href="#visualizations" class="feature-card"><span class="feature-icon">◉</span><h3>Visual intelligence</h3><p>Explore relationships through interactive 2D and 3D mathematical plots.</p><b>Open laboratory ↗</b></a>
+            <a href="#simulations" class="feature-card"><span class="feature-icon">⌁</span><h3>Computational experiments</h3><p>Change parameters and observe calculations, predictions and metrics.</p><b>Run experiments ↗</b></a>
+            <a href="#artifacts" class="feature-card"><span class="feature-icon">⬡</span><h3>Digital applications</h3><p>Use browser-based tools to investigate practical machine learning tasks.</p><b>View artifacts ↗</b></a>
+          </div>
+        </section>
+
+        <section id="curriculum" class="page-section">
+          <div class="page-title"><span class="section-kicker">KNOWLEDGE BASE</span><h1>Machine Learning Curriculum</h1><p>All 19 required topics, organized into four learning domains.</p></div>
+          <div class="filter-row"><input id="topicSearch" type="search" placeholder="Search topics, algorithms or concepts..."><select id="topicFilter"><option value="all">All categories</option><option value="Foundations">Foundations</option><option value="Supervised">Supervised learning</option><option value="Unsupervised">Unsupervised learning</option><option value="Application">Integrated application</option></select></div>
+          <div id="topicGrid" class="topic-grid"></div>
+        </section>
+
+        <section id="foundations" class="page-section">
+          <div class="page-title"><span class="section-kicker">MATHEMATICAL CORE</span><h1>Mathematical Foundations</h1><p>The mathematics behind learning, optimization and generalization.</p></div>
+          <div class="math-grid">
+            <article class="math-card"><span>01 / LINEAR ALGEBRA</span><h3>Vectors & matrices</h3><div class="formula">y = Xw + b</div><p>Represent observations as vectors and datasets as matrices. Model parameters are learned from data.</p></article>
+            <article class="math-card"><span>02 / CALCULUS</span><h3>Gradient descent</h3><div class="formula">w ← w − α∇J(w)</div><p>Use derivatives to find a direction that reduces the objective function.</p></article>
+            <article class="math-card"><span>03 / PROBABILITY</span><h3>Bayes theorem</h3><div class="formula">P(A|B) = P(B|A)P(A) / P(B)</div><p>Update beliefs about a class after observing evidence.</p></article>
+            <article class="math-card"><span>04 / STATISTICS</span><h3>Mean squared error</h3><div class="formula">MSE = (1/n) Σ(yᵢ − ŷᵢ)²</div><p>Measure average squared prediction error for regression models.</p></article>
+            <article class="math-card"><span>05 / OPTIMIZATION</span><h3>Regularization</h3><div class="formula">J(w) + λ||w||²</div><p>Penalize excessive model complexity to help control overfitting.</p></article>
+            <article class="math-card"><span>06 / INFORMATION</span><h3>Entropy</h3><div class="formula">H(X) = −Σ p(x)log₂p(x)</div><p>Quantify uncertainty and evaluate candidate decision-tree splits.</p></article>
+          </div>
+          <div class="panel"><div class="panel-heading"><h3>Linear regression: worked example</h3><span class="panel-tag">Numerical method</span></div><p>For points (1, 2), (2, 3), (3, 5), the least-squares line is calculated by minimizing the sum of squared residuals.</p><div class="formula formula-wide">m = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)² &nbsp;&nbsp; b = ȳ − mx̄</div><p id="workedResult" class="result-line">Calculating example…</p></div>
+        </section>
+
+        <section id="data-lab" class="page-section">
+          <div class="page-title"><span class="section-kicker">DATA ENGINEERING</span><h1>Data Laboratory</h1><p>Inspect, transform and prepare data before model training.</p></div>
+          <div class="tool-grid">
+            <article class="panel"><h3>Min-max normalization</h3><p>Transform a value to a [0, 1] range.</p><label>Value <input id="scaleValue" type="number" value="65"></label><label>Minimum <input id="scaleMin" type="number" value="0"></label><label>Maximum <input id="scaleMax" type="number" value="100"></label><button class="btn btn-primary" id="scaleBtn">Normalize value</button><div id="scaleOutput" class="tool-output">Result: 0.65</div></article>
+            <article class="panel"><h3>Z-score standardization</h3><p>Measure distance from the mean in standard deviations.</p><label>Observation <input id="zValue" type="number" value="80"></label><label>Mean <input id="zMean" type="number" value="70"></label><label>Standard deviation <input id="zStd" type="number" value="10"></label><button class="btn btn-primary" id="zBtn">Calculate z-score</button><div id="zOutput" class="tool-output">Result: 1.00</div></article>
+            <article class="panel"><h3>Train/test split planner</h3><p>Estimate the number of observations in each partition.</p><label>Dataset size <input id="splitSize" type="number" value="150" min="2"></label><label>Training percentage <input id="splitRatio" type="range" min="50" max="90" value="80"></label><div id="splitLabel">80% training</div><button class="btn btn-primary" id="splitBtn">Calculate split</button><div id="splitOutput" class="tool-output">Train: 120 · Test: 30</div></article>
+          </div>
+          <div class="panel"><h3>Data preparation workflow</h3><div class="workflow"><span>Raw data</span><i>→</i><span>Inspect</span><i>→</i><span>Clean</span><i>→</i><span>Encode</span><i>→</i><span>Scale</span><i>→</i><span>Features</span><i>→</i><span>Model</span></div><p class="muted">Always split data before fitting preprocessing transformations to avoid data leakage.</p></div>
+        </section>
+
+        <section id="visualizations" class="page-section">
+          <div class="page-title"><span class="section-kicker">VISUAL COMPUTATION</span><h1>Visualization Laboratory</h1><p>Ten interactive 2D views and five rotatable 3D feature-space experiments.</p></div>
+          <div class="subheading"><h2>Interactive 2D visualizations</h2><span class="panel-tag">10 experiments</span></div>
+          <div class="plot-grid" id="plots2d">
+            <article class="panel"><h3>01 · Linear regression</h3><div id="plotRegression" class="plot"></div></article>
+            <article class="panel"><h3>02 · Logistic sigmoid</h3><div id="plotSigmoid" class="plot"></div></article>
+            <article class="panel"><h3>03 · kNN neighborhoods</h3><div id="plotKnn" class="plot"></div></article>
+            <article class="panel"><h3>04 · k-Means clusters</h3><div id="plotKmeans" class="plot"></div></article>
+            <article class="panel"><h3>05 · PCA projection</h3><div id="plotPca" class="plot"></div></article>
+            <article class="panel"><h3>06 · Gradient descent</h3><div id="plotGradient" class="plot"></div></article>
+            <article class="panel"><h3>07 · Naive Bayes likelihood</h3><div id="plotBayes" class="plot"></div></article>
+            <article class="panel"><h3>08 · SVM margin</h3><div id="plotSvm" class="plot"></div></article>
+            <article class="panel"><h3>09 · Decision boundary</h3><div id="plotBoundary" class="plot"></div></article>
+            <article class="panel"><h3>10 · Random forest voting</h3><div id="plotForest" class="plot"></div></article>
+          </div>
+          <div class="subheading"><h2>Interactive 3D visualizations</h2><span class="panel-tag">Rotate · Zoom · Explore</span></div>
+          <div class="plot-grid" id="plots3d">
+            <article class="panel"><h3>01 · 3D regression surface</h3><div id="plot3dRegression" class="plot plot-3d"></div></article>
+            <article class="panel"><h3>02 · 3D feature clusters</h3><div id="plot3dClusters" class="plot plot-3d"></div></article>
+            <article class="panel"><h3>03 · 3D PCA projection</h3><div id="plot3dPca" class="plot plot-3d"></div></article>
+            <article class="panel"><h3>04 · 3D SVM feature space</h3><div id="plot3dSvm" class="plot plot-3d"></div></article>
+            <article class="panel"><h3>05 · Swiss-roll manifold</h3><div id="plot3dManifold" class="plot plot-3d"></div></article>
+          </div>
+          <p class="notice">Educational note: these plots use deterministic synthetic teaching data. They demonstrate mathematical geometry and are not measurements from a real-world population.</p>
+        </section>
+
+        <section id="simulations" class="page-section">
+          <div class="page-title"><span class="section-kicker">COMPUTATIONAL ENGINE</span><h1>Simulation Laboratory</h1><p>Adjust inputs and run fresh calculations in the browser.</p></div>
+          <div class="sim-layout">
+            <article class="panel sim-controls">
+              <h3>Linear regression experiment</h3>
+              <label>Slope (m) <output id="slopeOut">2.0</output><input id="slope" type="range" min="-3" max="5" step="0.1" value="2"></label>
+              <label>Intercept (b) <output id="interceptOut">1.0</output><input id="intercept" type="range" min="-5" max="8" step="0.1" value="1"></label>
+              <label>Noise level <output id="noiseOut">2</output><input id="noise" type="range" min="0" max="8" step="0.5" value="2"></label>
+              <label>Sample size <output id="sampleOut">30</output><input id="sampleSize" type="range" min="10" max="100" step="5" value="30"></label>
+              <button id="runRegression" class="btn btn-primary">Run regression simulation</button>
+            </article>
+            <article class="panel"><div class="panel-heading"><h3>Calculated model output</h3><span class="panel-tag">Live computation</span></div><div id="regressionMetrics" class="metric-grid"></div><div id="simulationPlot" class="plot"></div></article>
+          </div>
+          <div class="subheading"><h2>Additional algorithm simulators</h2><span class="panel-tag">10 computational experiments</span></div>
+          <div class="tool-grid" id="simulationCards"></div>
+        </section>
+
+        <section id="animations" class="page-section">
+          <div class="page-title"><span class="section-kicker">ALGORITHM MECHANICS</span><h1>Animation Laboratory</h1><p>Step through the logic of eight machine learning algorithms.</p></div>
+          <div id="animationGrid" class="animation-grid"></div>
+        </section>
+
+        <section id="what-if" class="page-section">
+          <div class="page-title"><span class="section-kicker">SCENARIO ANALYSIS</span><h1>What-if Playground</h1><p>Change assumptions, compare outcomes and interpret model behaviour.</p></div>
+          <div class="scenario-grid" id="scenarioGrid"></div>
+        </section>
+
+        <section id="comparison" class="page-section">
+          <div class="page-title"><span class="section-kicker">MODEL EVALUATION</span><h1>Algorithm Comparison Workbench</h1><p>Compare three learning approaches using a consistent illustrative experiment.</p></div>
+          <div class="panel"><div class="panel-heading"><h3>Classification metrics</h3><button id="runComparison" class="btn btn-primary">Run comparison</button></div><div id="comparisonResults" class="table-wrap"></div><div id="comparisonChart" class="plot"></div><p class="notice">Illustrative deterministic dataset and baseline models. These metrics are teaching examples, not benchmark claims about the algorithms on all datasets.</p></div>
+        </section>
+
+        <section id="artifacts" class="page-section">
+          <div class="page-title"><span class="section-kicker">PRACTICAL VALUE</span><h1>Digital Artifact Gallery</h1><p>Five browser-based tools that solve focused analytical tasks.</p></div>
+          <div class="artifact-grid">
+            <article class="panel"><span class="artifact-number">01</span><h3>House price estimator</h3><p>Illustrative linear prediction from area and rooms.</p><label>Area (m²)<input id="houseArea" type="number" value="120"></label><label>Rooms<input id="houseRooms" type="number" value="3"></label><button id="houseBtn" class="btn btn-primary">Estimate</button><div id="houseResult" class="tool-output"></div></article>
+            <article class="panel"><span class="artifact-number">02</span><h3>Student performance predictor</h3><p>Estimate an illustrative score from study hours and attendance.</p><label>Study hours<input id="studyHours" type="number" value="4" min="0" max="16"></label><label>Attendance %<input id="attendance" type="number" value="85" min="0" max="100"></label><button id="studentBtn" class="btn btn-primary">Predict score</button><div id="studentResult" class="tool-output"></div></article>
+            <article class="panel"><span class="artifact-number">03</span><h3>Classification threshold studio</h3><p>Change the decision threshold for probability scores.</p><label>Threshold <output id="thresholdOut">0.50</output><input id="threshold" type="range" min="0.1" max="0.9" step="0.05" value="0.5"></label><div id="thresholdResult" class="tool-output"></div></article>
+            <article class="panel"><span class="artifact-number">04</span><h3>Confusion matrix evaluator</h3><p>Calculate precision, recall and accuracy from counts.</p><label>TP<input id="tp" type="number" value="42"></label><label>FP<input id="fp" type="number" value="8"></label><label>FN<input id="fn" type="number" value="10"></label><label>TN<input id="tn" type="number" value="40"></label><button id="metricsBtn" class="btn btn-primary">Evaluate classifier</button><div id="metricsResult" class="tool-output"></div></article>
+            <article class="panel"><span class="artifact-number">05</span><h3>Customer segmentation explorer</h3><p>Assign a sample customer to the nearest centroid.</p><label>Annual spending<input id="spending" type="number" value="55" min="0" max="100"></label><label>Visit frequency<input id="frequency" type="number" value="60" min="0" max="100"></label><button id="segmentBtn" class="btn btn-primary">Find segment</button><div id="segmentResult" class="tool-output"></div></article>
+          </div>
+        </section>
+
+        <section id="datasets" class="page-section">
+          <div class="page-title"><span class="section-kicker">REPRODUCIBLE RESEARCH</span><h1>Dataset Repository</h1><p>Three documented public datasets for supervised and exploratory learning.</p></div>
+          <div id="datasetGrid" class="dataset-grid"></div>
+        </section>
+
+        <section id="python-lab" class="page-section">
+          <div class="page-title"><span class="section-kicker">IMPLEMENTATION NOTEBOOK</span><h1>Python / Scikit-learn Laboratory</h1><p>Ten reproducible code examples. Copy the code into a Python environment with the required packages installed.</p></div>
+          <div id="pythonExamples" class="python-list"></div>
+        </section>
+
+        <section id="assessment" class="page-section">
+          <div class="page-title"><span class="section-kicker">KNOWLEDGE VALIDATION</span><h1>Assessment Centre</h1><p>Thirty multiple-choice questions with instant feedback and scoring.</p></div>
+          <div class="assessment-top"><span id="questionProgress">Question 1 of 30</span><span id="quizScore">Score: 0</span></div>
+          <div class="progress-track"><div id="quizProgress" class="progress-fill"></div></div>
+          <div id="quizContainer" class="panel quiz-panel"></div>
+        </section>
+
+        <section id="project" class="page-section">
+          <div class="page-title"><span class="section-kicker">END-TO-END APPLICATION</span><h1>Semester Project</h1><p>Iris flower classification — a complete supervised learning workflow.</p></div>
+          <div class="project-banner"><div><span class="section-kicker">CAPSTONE PIPELINE</span><h2>From raw measurements to a predicted species</h2><p>Dataset → EDA → preprocessing → model selection → validation → evaluation → interpretation.</p></div><div class="project-symbol">✳</div></div>
+          <div class="workflow project-flow"><span>Problem</span><i>→</i><span>Iris data</span><i>→</i><span>Features</span><i>→</i><span>Train/test</span><i>→</i><span>Classifier</span><i>→</i><span>Metrics</span><i>→</i><span>Decision</span></div>
+          <div class="tool-grid">
+            <article class="panel"><h3>Project objectives</h3><ul class="clean-list"><li>Classify Iris species from four flower measurements.</li><li>Compare KNN, logistic regression and decision tree models.</li><li>Evaluate using accuracy, precision, recall and confusion matrix.</li><li>Explain limitations and generalization risks.</li></ul></article>
+            <article class="panel"><h3>Reproducible Python starter</h3><pre class="code-preview">from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import classification_report
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+model.fit(X_train, y_train)
+print(classification_report(y_test, model.predict(X_test)))</pre><button class="btn btn-ghost copy-code">Copy Python code</button></article>
+          </div>
+          <p class="notice">Run the Python workflow before reporting any measured scores. The website does not claim that an unexecuted code sample has produced a verified result.</p>
+        </section>
+
+        <section id="references" class="page-section">
+          <div class="page-title"><span class="section-kicker">TRANSPARENCY & ATTRIBUTION</span><h1>References & Acknowledgements</h1><p>Sources used for the educational content and reproducible datasets.</p></div>
+          <div class="panel reference-list">
+            <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener">Scikit-learn User Guide ↗</a>
+            <a href="https://scikit-learn.org/stable/datasets/toy_dataset.html" target="_blank" rel="noopener">Scikit-learn Toy Datasets ↗</a>
+            <a href="https://archive.ics.uci.edu/" target="_blank" rel="noopener">UCI Machine Learning Repository ↗</a>
+            <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">Plotly JavaScript Documentation ↗</a>
+            <a href="https://www.chartjs.org/docs/latest/" target="_blank" rel="noopener">Chart.js Documentation ↗</a>
+            <a href="https://numpy.org/doc/" target="_blank" rel="noopener">NumPy Documentation ↗</a>
+            <a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener">Pandas Documentation ↗</a>
+            <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google Machine Learning Crash Course ↗</a>
+          </div>
+          <div class="panel"><h3>AI-use and original contribution declaration</h3><p>AI tools may have assisted with drafting, coding and debugging. The student must verify mathematical formulations, test code, document dataset provenance, understand and modify the implementation, and disclose AI assistance according to course rules. Synthetic data and illustrative models are labelled as such.</p></div>
+        </section>
+
+        <footer class="footer"><span>© 2026 · MATH461 Interactive ML Research Studio</span><span>CASPAM · BZU Multan</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/visualizations.js"></script>
+  <script src="js/simulations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
